@@ -50,27 +50,62 @@ const Testimonials = () => {
   ];
 
   return (
-    <section id="testimonials" className="py-24 bg-gray-900 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-burgundy/20 to-transparent"></div>
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="testimonials" className="section-padding bg-gray-900 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-burgundy/20 to-transparent" />
+
+      <div className="section-container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-16"
         >
-          <p className="text-burgundy font-semibold text-lg mb-2">Success Stories</p>
-          <h2 className="font-bebas text-5xl md:text-7xl text-white tracking-wide mb-4">
+          <p className="text-burgundy font-semibold text-sm sm:text-base md:text-lg mb-2">Success Stories</p>
+          <h2 className="section-title-light mb-3 sm:mb-4">
             Athlete & Parent Reviews
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+          <p className="text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">
             Real results from real athletes and families
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Mobile: horizontal swipe carousel */}
+        <div className="md:hidden -mx-4 px-4">
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-hide">
+            {testimonials.map((testimonial, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                viewport={{ once: true }}
+                className="w-[85vw] max-w-[340px] flex-shrink-0 snap-center bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10"
+              >
+                <Quote className="w-8 h-8 text-burgundy mb-3" />
+
+                <div className="flex gap-1 mb-3">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 text-burgundy fill-current" />
+                  ))}
+                </div>
+
+                <p className="text-gray-300 text-sm leading-relaxed mb-5 italic">
+                  &ldquo;{testimonial.text}&rdquo;
+                </p>
+
+                <div className="border-t border-white/10 pt-3">
+                  <p className="text-white font-semibold text-sm">{testimonial.name}</p>
+                  <p className="text-gray-400 text-xs">{testimonial.role}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-gray-500 mt-3">Swipe to read more reviews</p>
+        </div>
+
+        {/* Desktop: grid */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={index}
@@ -78,10 +113,10 @@ const Testimonials = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:bg-white/10 transition-all"
+              className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 lg:p-8 border border-white/10 hover:bg-white/10 transition-all"
             >
               <Quote className="w-10 h-10 text-burgundy mb-4" />
-              
+
               <div className="flex gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
                   <Star key={i} className="w-5 h-5 text-burgundy fill-current" />
